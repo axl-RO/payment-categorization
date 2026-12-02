@@ -16,8 +16,7 @@ export const getCategories = async (req, res) => {
       message: error.message,
     });
   }
-};
-
+}
 
 export const createCategory = async (req, res) => {
   try {
@@ -55,5 +54,4 @@ export const createCategory = async (req, res) => {
       message: error.message,
     });
   }
-};
-
+}

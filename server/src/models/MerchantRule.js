@@ -32,7 +32,6 @@ const merchantRuleSchema = new mongoose.Schema(
       default: "user_selection",
     },
   },
-
   {
     timestamps: true,
   },
