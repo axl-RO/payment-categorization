@@ -77,8 +77,8 @@ export const getTransactions = async (req, res) => {
     if (type) {
       if (!["debit", "credit"].includes(type)) {
         return res.status(400).json({
-          succces: false,
-          mesasge: "Invalid transaction type",
+          success: false,
+          message: "Invalid transaction type",
         });
       }
 
@@ -225,7 +225,7 @@ export const assignCategory = async (req, res) => {
 
     return res.status(200).json({
       success: true,
-      message: "Transaction categorized succcessfully",
+      message: "Transaction categorized successfully",
       transaction: updatedTransaction,
       remembered: rememberMerchant === true,
     });

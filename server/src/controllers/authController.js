@@ -57,7 +57,7 @@ export const register = async (req, res) => {
     console.error("Registration Unsuccessfull", error);
 
     res.status(500).json({
-      message: error.messaage,
+      message: error.message,
     });
   }
 };
@@ -70,7 +70,7 @@ export const login = async (req, res) => {
 
     if (!user) {
       return res.status(400).json({
-        messaage: "Invalid email or password",
+        message: "Invalid email or password",
       });
     }
 
@@ -88,7 +88,7 @@ export const login = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: "Login Succcessful",
+      message: "Login successful",
       user: {
         id: user._id,
         name: user.name,
@@ -97,43 +97,43 @@ export const login = async (req, res) => {
     });
   } catch (error) {
     res.status(500).json({
-      message: error.messaage,
+      message: error.message,
     });
   }
 };
 
 export const logout = async (req, res) => {
-  res.clearCookie("token", cookieOptions)
+  res.clearCookie("token", cookieOptions);
 
   return res.status(200).json({
     success: true,
-    message: "Logged out successfully"
-  })
-}
+    message: "Logged out successfully",
+  });
+};
 
 export const getMe = async (req, res) => {
   try {
-    const user = await User.findById(req.user.id).select("-password")
+    const user = await User.findById(req.user.id).select("-password");
 
-    if(!user){
+    if (!user) {
       return res.status(404).json({
         success: false,
-        message: "User not found"
-      })
+        message: "User not found",
+      });
     }
 
     return res.status(200).json({
-        success: true,
-        user: {
-          id: user._id,
-          name: user.name,
-          email: user.email
-        }
-    })
-  }catch(error){
+      success: true,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+      },
+    });
+  } catch (error) {
     return res.status(500).json({
       success: false,
-      message: "Failed to retrieve user"
-    })
+      message: "Failed to retrieve user",
+    });
   }
-}
+};
