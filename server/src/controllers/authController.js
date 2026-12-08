@@ -6,6 +6,7 @@ const cookieOptions = {
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
   sameSite: "lax",
+  path: "/",
   maxAge: 7 * 24 * 60 * 60 * 1000,
 };
 
@@ -87,7 +88,7 @@ export const login = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: "Login Succcessfull",
+      message: "Login Succcessful",
       user: {
         id: user._id,
         name: user.name,
@@ -102,12 +103,7 @@ export const login = async (req, res) => {
 };
 
 export const logout = async (req, res) => {
-  res.clearCookie("token", {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: lax,
-    path: "/"
-  })
+  res.clearCookie("token", cookieOptions)
 
   return res.status(200).json({
     success: true,

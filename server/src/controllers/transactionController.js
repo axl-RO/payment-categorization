@@ -5,7 +5,7 @@ import MerchantRule from "../models/MerchantRule.js";
 
 export const createTransaction = async (req, res) => {
   try {
-    const { merchant, amount, type, occuredAt } = req.body;
+    const { merchant, amount, type, occurredAt } = req.body;
 
     if (!merchant || !merchant.trim || amount === null) {
       return res.status(400).json({
@@ -36,7 +36,7 @@ export const createTransaction = async (req, res) => {
       merchantKey,
       amount: Number(amount),
       type: type || "debit",
-      occuredAt: occuredAt || new Date(),
+      occurredAt: occurredAt || new Date(),
     });
 
     const result = await applyCategorization(transaction);
@@ -102,7 +102,7 @@ export const getTransactions = async (req, res) => {
 
       filter.merchant = {
         $regex: escapedSearch,
-        $options: "i"
+        $options: "i",
       };
     }
 
@@ -114,7 +114,7 @@ export const getTransactions = async (req, res) => {
     const [transactions, total] = await Promise.all([
       Transaction.find(filter)
         .populate("categoryId", "name color icon")
-        .sort({ occuredAt: -1 })
+        .sort({ occurredAt: -1 })
         .skip(skip)
         .limit(pageSize),
 
@@ -130,7 +130,7 @@ export const getTransactions = async (req, res) => {
     });
   } catch (error) {
     console.error("Get transaction error:", error);
-    
+
     return res.status(500).json({
       success: false,
       message: error.message,
@@ -143,7 +143,7 @@ export const getPendingTransactions = async (req, res) => {
     const transactions = await Transaction.find({
       userId: req.user.id,
       status: "pending",
-    }).sort({ occuredAt: -1 });
+    }).sort({ occurredAt: -1 });
 
     return res.status(200).json({
       success: true,
@@ -241,7 +241,7 @@ export const assignCategory = async (req, res) => {
 
 export const updateTransaction = async (req, res) => {
   try {
-    const { merchant, amount, type, occuredAt, categoryId } = req.body;
+    const { merchant, amount, type, occurredAt, categoryId } = req.body;
 
     const transaction = await Transaction.findOne({
       _id: req.params.id,
@@ -292,8 +292,8 @@ export const updateTransaction = async (req, res) => {
       transaction.type = type;
     }
 
-    if (occuredAt !== undefined) {
-      const date = new Date(occuredAt);
+    if (occurredAt !== undefined) {
+      const date = new Date(occurredAt);
 
       if (Number.isNaN(date.getTime())) {
         return res.status(400).json({
@@ -302,7 +302,7 @@ export const updateTransaction = async (req, res) => {
         });
       }
 
-      transaction.occuredAt = date;
+      transaction.occurredAt = date;
     }
 
     if (categoryId !== undefined) {

@@ -45,7 +45,7 @@ const transactionSchema = mongoose.Schema(
       default: "manual",
     },
 
-    occuredAt: {
+    occurredAt: {
       type: Date,
       dafault: Date.now,
     },
@@ -62,7 +62,7 @@ const transactionSchema = mongoose.Schema(
   },
 );
 
-transactionSchema.index({ userId: 1, occuredAt: -1 });
+transactionSchema.index({ userId: 1, occurredAt: -1 });
 
 const Transaction = mongoose.model("Transation", transactionSchema);
 
