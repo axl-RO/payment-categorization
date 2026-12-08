@@ -1,8 +1,27 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.jsx";
 
-import { LayoutDashboard, ArrowLeftRight, Tags, Wallet } from "lucide-react";
+import {
+  LayoutDashboard,
+  ArrowLeftRight,
+  Tags,
+  Wallet,
+  LogOut,
+} from "lucide-react";
 
 function Sidebar() {
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      navigate("/login");
+    } catch (error) {
+      console.error("Logout failed: ", error);
+    }
+  };
+
   const navItems = [
     {
       name: "Dashboard",
@@ -42,11 +61,16 @@ function Sidebar() {
               }
             >
               <Icon size={20} />
-              <soan>{item.name}</soan>
+              <span>{item.name}</span>
             </NavLink>
           );
         })}
       </nav>
+
+      <button className="logout-button" onClick={handleLogout}>
+        <LogOut size={20} />
+        <span>Logout</span>
+      </button>
     </aside>
   );
 }
