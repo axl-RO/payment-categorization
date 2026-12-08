@@ -21,6 +21,7 @@ app.use(
 
 app.use(express.json());
 app.use(cookieParser())
+
 app.use("/api/categories", categoryRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/transactions", transactionRoutes)
