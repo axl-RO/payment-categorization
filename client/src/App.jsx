@@ -5,7 +5,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
-import Transaction from "./pages/Transaction";
+import Transaction from "./pages/Transactions";
 import Categories from "./pages/Categories";
 
 import Layout from "./components/Layout";
