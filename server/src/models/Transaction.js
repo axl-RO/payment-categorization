@@ -64,6 +64,6 @@ const transactionSchema = mongoose.Schema(
 
 transactionSchema.index({ userId: 1, occurredAt: -1 });
 
-const Transaction = mongoose.model("Transation", transactionSchema);
+const Transaction = mongoose.model("Transaction", transactionSchema);
 
 export default Transaction;
