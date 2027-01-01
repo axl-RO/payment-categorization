@@ -213,7 +213,7 @@ export const assignCategory = async (req, res) => {
         },
         {
           upsert: true,
-          new: true,
+          returnDocument: "after",
           runValidators: true,
         },
       );
@@ -254,6 +254,7 @@ export const updateTransaction = async (req, res) => {
         message: "Transaction not found",
       });
     }
+    let merchantChanged = false;
 
     if (merchant !== undefined) {
       if (!merchant.trim()) {
@@ -263,11 +264,12 @@ export const updateTransaction = async (req, res) => {
         });
       }
 
+      const newMerchantKey = merchant.trim().toLowerCase().replace(/\s+/g, " ");
+
+      merchantChanged = newMerchantKey !== transaction.merchantKey;
+
       transaction.merchant = merchant.trim();
-      transaction.merchantKey = merchant
-        .trim()
-        .toLowerCase()
-        .replace(/\s+/g, " ");
+      transaction.merchantKey = newMerchantKey;
     }
 
     if (amount !== undefined) {
@@ -327,7 +329,11 @@ export const updateTransaction = async (req, res) => {
       }
     }
 
-    await transaction.save();
+    if (merchantChanged && categoryId === undefined) {
+      await applyCategorization(transaction);
+    } else {
+      await transaction.save();
+    }
 
     const updatedTransaction = await Transaction.findById(
       transaction._id,

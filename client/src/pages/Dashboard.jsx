@@ -41,7 +41,7 @@ function Dashboard() {
 
   return (
     <div className="dashboard">
-      <div className="dashoard-header">
+      <div className="dashboard-header">
         <div>
           <h1>Dashboard</h1>
           <p>Here's what's happening with your money</p>
@@ -51,7 +51,7 @@ function Dashboard() {
       </div>
 
       <div className="stats-grid">
-        <div className="stats-card">
+        <div className="stat-card">
           <div className="stat-top">
             <span>Total Balance</span>
             <Wallet size={21} />

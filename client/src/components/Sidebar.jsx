@@ -7,6 +7,7 @@ import {
   Tags,
   Wallet,
   LogOut,
+  SquarePlus
 } from "lucide-react";
 
 function Sidebar() {
@@ -37,6 +38,11 @@ function Sidebar() {
       name: "Categories",
       path: "/categories",
       icon: Tags,
+    },
+    {
+      name: "Add Transaction",
+      path: "/add-transaction",
+      icon: SquarePlus
     },
   ];
 

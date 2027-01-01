@@ -47,7 +47,7 @@ const transactionSchema = mongoose.Schema(
 
     occurredAt: {
       type: Date,
-      dafault: Date.now,
+      default: Date.now,
     },
 
     userId: {
